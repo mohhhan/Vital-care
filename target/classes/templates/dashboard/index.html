@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Dashboard — Vital Care')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar('dashboard')}"></header>
+<main class="page">
+  <div class="greeting-row">
+    <h2>
+      <span th:text="${view.greeting()}">Good Morning</span>,
+      <strong th:text="${view.name()}">User</strong>
+    </h2>
+    <div class="avatar" th:text="${view.initial()}">A</div>
+  </div>
+
+  <h1 class="page-title">Health Dashboard</h1>
+  <p class="muted">Your complete health overview at a glance</p>
+  <p class="sample-note" th:if="${view.hasDemoData()}">
+    ⚠ Sample demonstration data — these are not real medical readings.
+  </p>
+
+  <section class="stats-grid">
+    <article class="stat-card" th:each="s : ${view.stats()}">
+      <div class="stat-icon" th:text="${s.icon()}">❤️</div>
+      <div class="stat-body">
+        <span class="stat-label" th:text="${s.label()}">Heart Rate</span>
+        <strong class="stat-value"><span th:text="${s.value()}">72</span> <small th:text="${s.unit()}">bpm</small></strong>
+        <span class="badge badge-ok" th:text="${s.status()}">Normal</span>
+      </div>
+    </article>
+  </section>
+
+  <div class="two-col">
+    <section class="card">
+      <div class="card-head">
+        <h3>Upcoming Appointments</h3>
+        <a class="btn btn-small" th:href="@{/doctors}">+ Book</a>
+      </div>
+      <p class="muted" th:if="${view.appointments().isEmpty()}">No upcoming appointments.</p>
+      <div class="row-item" th:each="a : ${view.appointments()}">
+        <div class="mini-avatar" th:text="${a.avatar()}">Dr.S</div>
+        <div class="row-main">
+          <strong th:text="${a.doctorName()}">Dr. Sneha Kapoor</strong>
+          <span class="muted"><span th:text="${a.specialization()}">Cardiologist</span> · <span th:text="${a.when()}">Today</span></span>
+        </div>
+        <span class="badge" th:classappend="${a.status() == 'Confirmed'} ? 'badge-ok' : 'badge-warn'" th:text="${a.status()}">Confirmed</span>
+        <span class="badge badge-sample" th:if="${a.demo()}">Sample</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h3>Today's Medicines</h3>
+        <a class="btn btn-small" th:href="@{/reminders}">Manage</a>
+      </div>
+      <p class="muted" th:if="${view.doses().isEmpty()}">No medicines scheduled today.</p>
+      <div class="row-item" th:each="d : ${view.doses()}">
+        <span class="dose-time" th:text="${d.timeLabel()}">8:00 AM</span>
+        <div class="row-main">
+          <strong th:text="${d.medicine()}">Metformin 500mg</strong>
+          <span class="muted" th:text="${d.instruction()}">After breakfast · 1 tablet</span>
+        </div>
+        <span class="dose-status" th:classappend="${'dose-' + #strings.toLowerCase(d.status())}"
+              th:text="${d.status() == 'TAKEN'} ? '✓' : (${d.status() == 'MISSED'} ? '✕' : '○')">✓</span>
+      </div>
+    </section>
+  </div>
+
+  <section class="card">
+    <h3>Active Conditions</h3>
+    <p class="muted" th:if="${view.conditions().isEmpty()}">No conditions recorded.</p>
+    <div class="chip-row">
+      <span class="chip" th:each="c : ${view.conditions()}" th:text="${c}">Diabetes</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>Quick Actions</h3>
+    <div class="quick-actions">
+      <a class="quick" th:href="@{/doctors}"><span>📹</span>Video Call</a>
+      <a class="quick" th:href="@{/prescriptions}"><span>📋</span>Prescriptions</a>
+      <a class="quick" th:href="@{/reminders}"><span>⏰</span>Set Reminder</a>
+      <a class="quick" th:href="@{/medicines}"><span>🛒</span>Order Meds</a>
+    </div>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Not found — Vital Care')}"></head>
+<body class="auth-body">
+<main class="auth-card">
+  <h2>Page not found</h2>
+  <p class="muted">The page or record you requested does not exist.</p>
+  <a class="btn btn-primary btn-block" th:href="@{/dashboard}">Back to dashboard</a>
+</main>
+</body>
+</html>

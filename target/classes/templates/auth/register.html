@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Join Vital Care')}"></head>
+<body class="auth-body">
+<main class="auth-card auth-card-wide">
+  <div class="auth-brand">
+    <div class="auth-logo">♥</div>
+    <h1>Vital<span>Care</span></h1>
+  </div>
+  <h2>Join Vital Care</h2>
+  <p class="muted">Create your health profile</p>
+
+  <form th:action="@{/register}" th:object="${form}" method="post" novalidate>
+    <label class="field">Full Name
+      <input type="text" th:field="*{fullName}" required>
+      <small class="error" th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}"></small>
+    </label>
+    <div class="grid-2">
+      <label class="field">Age
+        <input type="number" th:field="*{age}" min="1" max="120" required>
+        <small class="error" th:if="${#fields.hasErrors('age')}" th:errors="*{age}"></small>
+      </label>
+      <label class="field">Gender
+        <select th:field="*{gender}" required>
+          <option value="">Select</option>
+          <option th:each="g : ${genders}" th:value="${g}" th:text="${g}"></option>
+        </select>
+        <small class="error" th:if="${#fields.hasErrors('gender')}" th:errors="*{gender}"></small>
+      </label>
+    </div>
+    <div class="grid-2">
+      <label class="field">Blood Group
+        <select th:field="*{bloodGroup}" required>
+          <option value="">Select</option>
+          <option th:each="b : ${bloodGroups}" th:value="${b}" th:text="${b}"></option>
+        </select>
+        <small class="error" th:if="${#fields.hasErrors('bloodGroup')}" th:errors="*{bloodGroup}"></small>
+      </label>
+      <label class="field">Mobile Number
+        <input type="tel" th:field="*{mobile}" required>
+        <small class="error" th:if="${#fields.hasErrors('mobile')}" th:errors="*{mobile}"></small>
+      </label>
+    </div>
+    <label class="field">Email
+      <input type="email" th:field="*{email}" autocomplete="username" required>
+      <small class="error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></small>
+    </label>
+    <label class="field">Password
+      <span class="password-wrap">
+        <input type="password" th:field="*{password}" id="register-password" autocomplete="new-password" required>
+        <button type="button" class="toggle-pw" data-toggle-password="register-password" aria-label="Show password">👁</button>
+      </span>
+      <small class="hint">At least 8 characters, with a letter and a number.</small>
+      <small class="error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></small>
+    </label>
+    <div class="field">Conditions (if any)
+      <div class="chip-row">
+        <label class="chip-check" th:each="c : ${conditionOptions}">
+          <input type="checkbox" name="conditions" th:value="${c}" th:checked="${form.conditions.contains(c)}">
+          <span th:text="${c}"></span>
+        </label>
+      </div>
+    </div>
+    <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+  </form>
+  <p class="auth-switch">Already have an account? <a th:href="@{/login}">Sign In</a></p>
+</main>
+</body>
+</html>

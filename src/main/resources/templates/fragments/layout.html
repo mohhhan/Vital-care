@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title th:text="${title}">Vital Care — Smart Healthcare Platform</title>
+  <link rel="stylesheet" th:href="@{/css/vitalcare.css}">
+  <script th:src="@{/js/app.js}" defer></script>
+</head>
+<body>
+<header th:fragment="navbar(active)" class="topbar">
+  <a class="brand" th:href="@{/dashboard}">Vital<span>Care</span></a>
+  <nav class="nav-links">
+    <a th:href="@{/dashboard}"     th:classappend="${active == 'dashboard'} ? 'active'">Dashboard</a>
+    <a th:href="@{/doctors}"       th:classappend="${active == 'doctors'} ? 'active'">Consultation</a>
+    <a th:href="@{/prescriptions}" th:classappend="${active == 'prescriptions'} ? 'active'">Prescriptions</a>
+    <a th:href="@{/reminders}"     th:classappend="${active == 'reminders'} ? 'active'">Reminders</a>
+    <a th:href="@{/medicines}"     th:classappend="${active == 'medicines'} ? 'active'">Auto Booking</a>
+    <a th:href="@{/profile}"       th:classappend="${active == 'profile'} ? 'active'">Profile</a>
+  </nav>
+  <form th:action="@{/logout}" method="post" class="logout-form">
+    <button type="submit" class="btn btn-outline">Logout</button>
+  </form>
+</header>
+</body>
+</html>
